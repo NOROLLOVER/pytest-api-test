@@ -1,0 +1,20 @@
+# 核心测试框架
+pytest==7.4.0  # 固定pytest版本（避免版本差异导致的语法/功能问题）
+
+# 网络请求库（接口测试必备）
+requests==2.31.0  # 固定requests版本
+
+# 测试报告插件（生成HTML报告）
+pytest-html==3.2.0
+
+# 多进程运行插件（加速测试执行）
+pytest-xdist==3.3.1
+
+# 失败重跑插件（自动重试失败用例）
+pytest-rerunfailures==12.0
+
+# （可选）如果需要处理JSON/数据解析
+jsonpath==0.82  # 用于提取JSON响应中的数据（类似XPath）
+
+# （可选）如果需要生成更详细的测试报告
+allure-pytest==2.13.2  # 结合Allure生成美观的测试报告（需额外安装Allure工具）
