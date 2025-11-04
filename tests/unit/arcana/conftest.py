@@ -21,7 +21,7 @@ def login_token():
         "tenantId": "000000",
         "grant_type": "password",
         "scope": "all",
-        "verify": "lOEMFjoiPb9AveU3xThtKSC+HkvBoPd5JNwPMak2yt6+U65HtsWu54gp76Azyu5ZbQp8V/4/TZcxKX4GRxTqBDgQAdK08q2Hl5qMPkCDI3sYCIEZQfLvgzkBdxEnXNWF74wzXxxDgzgosrt3fS4tbWKmHL2DgfE22fgASGoeEMq0eATGzC34cpkFHI2seV0iTUxpyiSqLPghX9ms+m6rWpvgjYs43f1teHf+gxszIiJSUMYbBAUSkacLlcAekWZRanwFw0Sto/vcnXphbZU1X3vX5HFejiTovIj80XwcPJRh9hLmR5DYrp9raaVlZ1NRdZa3X7HwYfvnZsNYIdHGjw=="
+        "verify": "adu2yMV919KxeUzXoNy9cRJUiKStJk5CGW4Yh1v1c0xhsKGKcXFEb6VCaJFyINDMd2YpyEmMJZreC6RRWV06b02g2KsRvI2XmwUyZumqyqDy2fDtFN6ZUqFC8+zRyCctN7PBwapDhAxOgkBPMC8lsaSSXnc2sjN+p+BAutEW/5D7NJAMFLXgnt194RV1X951zGohbzkfYMQON2Kg6g3xfc3tt39XoX1QdwSq/RXR077EknNZLVP2NcdtF1mvjshAvSbF8psYf466E10T+0DaqibKxpt+R8W7c8NIZMmMZKTT1gD5Au6B/szs1L30KE87rVuum9ajRLff1koCU5izfA=="
     }
 
     session = requests.session()
@@ -31,8 +31,6 @@ def login_token():
         access_token = response_json.get("access_token")
         if not access_token:
             raise ValueError("登录接口异常，或登录失败，请检查接口数据")
-        print(f"登录成功，token数据:{access_token}")
-
         return access_token
     except Exception as e:
         print(f"服务器异常，原因:{e}")
