@@ -1,0 +1,94 @@
+# app_test_cases.yaml
+config: # 全局配置（通用参数）
+  base_url: "http://192.168.60.37:7088"
+  common_headers:
+    Accept: "application/json, text/plain, */*"
+    Authorization: "Basic c2FiZXI6c2FiZXJfc2VjcmV0"
+  category_id: "1985255434820284417"  # 公共分类ID
+  app_code: 90001  # 公共应用编码
+mysql_config:
+  base_url: "${base_url}"
+  mysql_host: "${mysql_host}"
+  mysql_port: "${mysql_port}"
+  mysql_user: "${user}"
+  mysql_password: "${mysql_password}"
+  mysql_database: "${mysql_database}"
+test_cases:
+  # 1. 新增应用用例（循环10次，用变量控制）
+  - case_id: "app_add_001"
+    name: "新增应用"
+    description: "循环创建10个不同名称的应用"
+    priority: "high"
+    request:
+      url: "/arcana-system/system/app/submit"
+      method: "POST"
+      headers: # 需动态添加 Arcana-Auth（登录token）
+        Arcana-Auth: "bearer ${login_token}"  # {{}} 为变量占位符
+      json: # 请求体（用 {{}} 标记动态变量）
+        name: "新建应用_${timestamp}_${index}"  # timestamp：时间戳，index：循环索引
+        defaultApp: false
+        remark: "${base_url}/#/system-manage/add"
+        sort: 1
+        address: "${base_url}/#/system-manage/add"
+        area: ""
+        source: 3
+        categoryId: "${category_id}"
+        icon: "/icons/database.png"
+        addToken: false
+        advancedSetting: false
+        i18nNames:
+          en_US: ""
+          zh_CN: "新建应用_${timestamp}_${index}"
+        multiOpen: false
+        i18nRemark:
+          en_US: ""
+          zh_CN: "${base_url}/#/system-manage/add"
+        switchApp: null
+        code: "${app_code}"
+    expected:
+      status_code: 200
+      json: # 响应体校验
+        success: true
+
+  # 2. 查询应用列表用例
+  - case_id: "app_list_001"
+    name: "查询应用列表"
+    description: "查询指定分类下的应用列表"
+    priority: "medium"
+    request:
+      url: "/arcana-system/system/app/list/by"
+      method: "GET"
+      headers:
+        Arcana-Auth: "bearer ${login_token}"
+        Authorization: "Basic c2FiZXI6c2FiZXJfc2VjcmV0"
+        Accept: "application/json, text/plain, */*"
+      params: # GET参数
+        categoryId: "${category_id}"
+        name: ""
+        current: 1
+        size: 20
+        ascs: "sort"
+        descs: "update_time"
+    expected:
+      status_code: 200
+      json:
+        success: true
+        data: # 确保返回数据结构正确
+          records: [ ]  # 至少是数组（允许为空）
+
+  # 3. 删除应用用例
+  - case_id: "app_del_001"
+    name: "删除应用"
+    description: "批量删除查询到的应用"
+    priority: "high"
+    request:
+      url: "/arcana-system/system/app/remove"
+      method: "POST"  # 建议用POST，更适合删除操作
+      headers:
+        Arcana-Auth: "bearer ${login_token}"
+      json: # 动态传入查询到的应用ID列表
+        ids: "${app_ids}"  # 由代码动态获取
+    expected:
+      status_code: 200
+      json:
+        success: true

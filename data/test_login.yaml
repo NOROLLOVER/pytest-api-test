@@ -1,0 +1,32 @@
+# app_test_cases.yaml
+config: # 全局配置（通用参数）
+  base_url: "http://192.168.60.37:7088"
+  common_headers:
+    Accept: "application/json, text/plain, */*"
+    Authorization: "Basic c2FiZXI6c2FiZXJfc2VjcmV0"
+  category_id: "1985255434820284417"  # 公共分类ID
+  app_code: 90001  # 公共应用编码
+mysql_config:
+  base_url: "${base_url}"
+  mysql_host: "${mysql_host}"
+  mysql_port: "${mysql_port}"
+  mysql_user: "${user}"
+  mysql_password: "${mysql_password}"
+  mysql_database: "${mysql_database}"
+test_cases:
+  # 1. 新增应用用例（循环10次，用变量控制）
+  - case_id: "login"
+    name: "平台登录"
+    description: "用于平台登录接口测试"
+    priority: "high"
+    request:
+      url: "/arcana-auth/oauth/token"
+      method: "POST"
+    json: # 请求体（用 {{}} 标记动态变量）
+      grant_type: "password"
+      password: "25d55ad283aa400af464c76d713c07ad"
+      remember: False
+      scope: "all"
+      tenantId: "000000"
+      username: "admin"
+      verify: "lI2MvvS7PZamVt/CvRe5ELTUXg3vkSfGxsP/d11XmSIpqkwdukfMXG59bx03soAo36dE3G9xLBOI14k58JgiG3QGE44WIZYL/MN0fubss50BTTdznP2BiHDsGvZ1BJq47LId8ET0KSwklkFAN14H63Nr//O3rY7TxBh2NB1y4tG9wM6NsaUQS9q3bq/3w8Q5Mg2eTY3j3xPK9bhPRZqTLeAXtyozLI630n1UVZffpydwOnLwSFUZOZtQn+pRoNbC956kMRgkRYS9H1iRWeIajeB9xqOPYqYVXOaN3VMjJFVFZqe0Pc0hqpdkdalr/0rWOV7+J02PV5Jde5AMPn0aOA=="

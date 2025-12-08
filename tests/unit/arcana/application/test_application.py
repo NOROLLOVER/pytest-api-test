@@ -32,7 +32,7 @@ class TestApplicationAdd:
                 "address": f"{self.base_url}/#/system-manage/add",
                 "area": "",
                 "source": 3,
-                "categoryId": "1985255434820284417",
+                "categoryId": "1988866013602541570",
                 "icon": "/icons/database.png",
                 "addToken": False,
                 "advancedSetting": False,
@@ -59,7 +59,7 @@ class TestApplicationAdd:
         # 获取应用列表
         app_list_url = f"{self.base_url}/arcana-system/system/app/list/by"
         params = {
-            "categoryId": "1985255434820284417",
+            "categoryId": "1988864852459810817",
             "name": "",
             "current": 1,
             "size": 20,
@@ -85,7 +85,7 @@ class TestApplicationAdd:
         # 获取应用列表
         app_list_url = f"{self.base_url}/arcana-system/system/app/list/by"
         params = {
-            "categoryId": "1985255434820284417",
+            "categoryId": "1988866013602541570",
             "name": "",
             "current": 1,
             "size": 20,

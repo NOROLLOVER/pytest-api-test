@@ -1,0 +1,9 @@
+# 全局配置文件
+base_url: "https://api.example.com"
+headers:
+  {
+    "Accept": "application/json, text/plain, */*",
+    "Arcana-Auth": "bearer",
+    "Authorization": "Basic c2FiZXI6c2FiZXJfc2VjcmV0",
+    "Content-Type": "application/json"
+  }
